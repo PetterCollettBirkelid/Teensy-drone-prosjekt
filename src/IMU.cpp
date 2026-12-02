@@ -53,8 +53,8 @@ void getOrientation(Orientation& orientation){
     float yaw;
 
     float sinPitch = constrain(2*(w*y - x*z), -1.0f, 1.0f);
-    pitch = asin(sinPitch) * RAD_TO_DEG;
-    roll = atan2(2*(w*x + y*z), 1-2*(x*x + y*y)) * RAD_TO_DEG;
+    pitch = -asin(sinPitch) * RAD_TO_DEG;
+    roll = -atan2(2*(w*x + y*z), 1-2*(x*x + y*y)) * RAD_TO_DEG;
     yaw = atan2(2*(w*z + x*y), 1-2*(y*y + z*z)) * RAD_TO_DEG;
 
     orientation.pitch = pitch;
